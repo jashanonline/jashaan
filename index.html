@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CRM and marketing demos</title>
+<link rel="stylesheet" href="styles.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<main>
+  <header>
+    <p class="author">Jashandeep Jaswal</p>
+    <h1>CRM and marketing demos</h1>
+    <nav aria-label="Projects">
+      <a href="#pipeline">Lead Pipeline</a>
+      <a href="#planner">Follow-up Planner</a>
+      <a href="#calculator">Marketing Calculator</a>
+    </nav>
+  </header>
+  <section id="pipeline">
+    <h2>Lead Pipeline</h2>
+    <form id="lead-form">
+      <label>Lead name<input name="name" required maxlength="100" placeholder="Example lead"></label>
+      <button>Add lead</button>
+    </form>
+    <label>Filter by stage<select id="lead-filter"><option value="">All stages</option></select></label>
+    <ul id="leads" aria-label="Leads"></ul>
+    <p id="lead-empty">No leads match this view.</p>
+  </section>
+  <section id="planner">
+    <h2>Follow-up Planner</h2>
+    <form id="followup-form">
+      <label>Recipient<input name="name" required maxlength="100" placeholder="Example contact"></label>
+      <label>Due date<input name="date" type="date" required></label>
+      <label>Channel<select name="channel"><option>Email</option><option>SMS</option><option>Phone</option></select></label>
+      <button>Add follow-up</button>
+    </form>
+    <ul id="followups" aria-label="Follow-up tasks"></ul>
+    <p id="followup-empty">No follow-ups yet.</p>
+  </section>
+  <section id="calculator">
+    <h2>Marketing Calculator</h2>
+    <form id="campaign-form">
+      <label>Visitors<input name="visitors" type="number" min="1" max="1000000000" required></label>
+      <label>Leads<input name="leads" type="number" min="0" max="1000000000" required></label>
+      <label>Spend (USD)<input name="spend" type="number" min="0" max="1000000000" step="0.01" required></label>
+      <button>Calculate</button>
+    </form>
+    <output id="campaign-result" aria-live="polite"></output>
+  </section>
+  <p id="storage-status" role="status"></p>
+  <footer>Use sample data. Records are stored in this browser.</footer>
+</main>
+</body>
+</html>
